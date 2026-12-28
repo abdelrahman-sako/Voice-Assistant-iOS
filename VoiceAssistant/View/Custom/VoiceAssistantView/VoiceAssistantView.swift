@@ -21,6 +21,14 @@ protocol VoiceRecognitionProtocol {
     func changeFromVoiceToKeyboardType()
 }
 
+final class VoiceMicrophoneButton: UIButton {
+    override func layoutSubviews() {
+        super.layoutSubviews()
+        // Use unscaled bounds even while the recording animation changes the frame.
+        layer.cornerRadius = min(bounds.width, bounds.height) / 2
+    }
+}
+
 class VoiceAssistantView: UIView {
     
     @IBOutlet weak var suggestionCollectionView: UICollectionView!
@@ -110,15 +118,9 @@ class VoiceAssistantView: UIView {
         
         
         speechToTextManager.delegate = self
-        setNeedsDisplay()
         // activateHeadPhonesStatus()
     }
-    override func draw(_ rect: CGRect) {
-        micButton.layer.cornerRadius = 35 + ipadFactor*5//micButton.frame.height/2
-    }
-    
-    
-    
+
     //    func activateHeadPhonesStatus(){
     //        NotificationCenter.default.addObserver(self, selector: #selector(audioRouteChangeListener(_:)), name: AVAudioSession.routeChangeNotification, object: nil)
     //    }
